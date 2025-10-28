@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programas JavaScript - Fundamentos de Programación</title>
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Estilos para las secciones de problemas */
+        .problem-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .problem-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .problem-title {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background-color: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #1a5fd8;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
+            border-left: 4px solid #2575fc;
+            font-weight: 500;
+        }
+        
+        .constants-display {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #28a745;
+        }
+        
+        /* Diseño responsivo */
+        @media (min-width: 768px) {
+            .problems-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .problem-section:nth-child(5) {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .problems-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .problem-section:nth-child(4),
+            .problem-section:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Programas JavaScript Basico</h1>
+            <p class="description">Aplicación web interactiva que resuelve 5 problemas simples utilizando JavaScript, HTML y CSS.        By: David Calderón :D</p>
+        </header>
+        
+        <div class="problems-grid">
+            <!-- Problema 1: Suma de tres valores (CONSTANTES) -->
+            <section class="problem-section">
+                <h2 class="problem-title">1. Suma de tres valores constantes</h2>
+                <div class="constants-display">
+                    <p><strong>Valores constantes establecidos:</strong></p>
+                    <p>Número 1: 15</p>
+                    <p>Número 2: 23</p>
+                    <p>Número 3: 6</p>
+                </div>
+                <button id="sumBtn">Calcular suma de constantes</button>
+                <div class="result" id="sumResult"></div>
+            </section>
+            
+            <!-- Problema 2: Cuadrado de un número -->
+            <section class="problem-section">
+                <h2 class="problem-title">2. Cuadrado de un número</h2>
+                <div class="input-group">
+                    <label for="number">Número a elevar al cuadrado:</label>
+                    <input type="number" id="number" placeholder="Ingrese un número">
+                </div>
+                <button id="squareBtn">Calcular cuadrado</button>
+                <div class="result" id="squareResult"></div>
+            </section>
+            
+            <!-- Problema 3: Promedio de calificaciones (0-100) -->
+            <section class="problem-section">
+                <h2 class="problem-title">3. Promedio de calificaciones (0-100)</h2>
+                <div class="input-group">
+                    <label for="studentName">Nombre del estudiante:</label>
+                    <input type="text" id="studentName" placeholder="Ingrese el nombre">
+                </div>
+                <div class="input-group">
+                    <label for="grade1">Primera calificación (0-100):</label>
+                    <input type="number" id="grade1" placeholder="0-100" min="0" max="100" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="grade2">Segunda calificación (0-100):</label>
+                    <input type="number" id="grade2" placeholder="0-100" min="0" max="100" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="grade3">Tercera calificación (0-100):</label>
+                    <input type="number" id="grade3" placeholder="0-100" min="0" max="100" step="0.01">
+                </div>
+                <button id="averageBtn">Calcular promedio</button>
+                <div class="result" id="averageResult"></div>
+            </section>
+            
+            <!-- Problema 4: Conversión de unidades -->
+            <section class="problem-section">
+                <h2 class="problem-title">4. Conversión de unidades (metros)</h2>
+                <div class="input-group">
+                    <label for="meters">Valor en metros:</label>
+                    <input type="number" id="meters" placeholder="Ingrese valor en metros">
+                </div>
+                <button id="convertBtn">Convertir unidades</button>
+                <div class="result" id="conversionResult"></div>
+            </section>
+            
+            <!-- Problema 5: Comparación de dos valores -->
+            <section class="problem-section">
+                <h2 class="problem-title">5. Comparación de dos valores</h2>
+                <div class="input-group">
+                    <label for="compareNum1">Primer número:</label>
+                    <input type="number" id="compareNum1" placeholder="Ingrese un número">
+                </div>
+                <div class="input-group">
+                    <label for="compareNum2">Segundo número:</label>
+                    <input type="number" id="compareNum2" placeholder="Ingrese un número">
+                </div>
+                <button id="compareBtn">Comparar valores</button>
+                <div class="result" id="comparisonResult"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Problema 1: Suma de tres valores CONSTANTES
+        document.getElementById('sumBtn').addEventListener('click', function() {
+            // Valores constantes establecidos por el programa
+            const num1 = 15;
+            const num2 = 23;
+            const num3 = 6;
+            
+            // Calcular la suma
+            const sum = num1 + num2 + num3;
+            
+            // Mostrar el resultado
+            document.getElementById('sumResult').textContent = 
+                `La suma de los valores constantes (${num1}, ${num2}, ${num3}) es: ${sum}`;
+        });
+        
+        // Problema 2: Cuadrado de un número
+        document.getElementById('squareBtn').addEventListener('click', function() {
+            // Obtener el valor del campo de entrada
+            const number = parseFloat(document.getElementById('number').value);
+            
+            // Verificar si se ingresó un número válido
+            if (isNaN(number)) {
+                document.getElementById('squareResult').textContent = 
+                    'Por favor, ingrese un número válido.';
+                return;
+            }
+            
+            // Calcular el cuadrado
+            const square = number * number;
+            
+            // Mostrar el resultado
+            document.getElementById('squareResult').textContent = 
+                `El cuadrado de ${number} es: ${square}`;
+        });
+        
+        // Problema 3: Promedio de calificaciones (0-100)
+        document.getElementById('averageBtn').addEventListener('click', function() {
+            // Obtener los valores de los campos de entrada
+            const studentName = document.getElementById('studentName').value.trim();
+            const grade1 = parseFloat(document.getElementById('grade1').value);
+            const grade2 = parseFloat(document.getElementById('grade2').value);
+            const grade3 = parseFloat(document.getElementById('grade3').value);
+            
+            // Verificar si se ingresaron todos los datos
+            if (!studentName) {
+                document.getElementById('averageResult').textContent = 
+                    'Por favor, ingrese el nombre del estudiante.';
+                return;
+            }
+            
+            if (isNaN(grade1) || isNaN(grade2) || isNaN(grade3)) {
+                document.getElementById('averageResult').textContent = 
+                    'Por favor, ingrese calificaciones válidas (números entre 0 y 100).';
+                return;
+            }
+            
+            // Verificar que las calificaciones estén en el rango correcto (0-100)
+            if (grade1 < 0 || grade1 > 100 || grade2 < 0 || grade2 > 100 || grade3 < 0 || grade3 > 100) {
+                document.getElementById('averageResult').textContent = 
+                    'Las calificaciones deben estar entre 0 y 100.';
+                return;
+            }
+            
+            // Calcular el promedio
+            const average = (grade1 + grade2 + grade3) / 3;
+            
+            // Mostrar el resultado con dos decimales
+            document.getElementById('averageResult').textContent = 
+                `El promedio de ${studentName} es: ${average.toFixed(2)} puntos`;
+        });
+        
+        // Problema 4: Conversión de unidades (metros)
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            // Obtener el valor del campo de entrada
+            const meters = parseFloat(document.getElementById('meters').value);
+            
+            // Verificar si se ingresó un número válido
+            if (isNaN(meters)) {
+                document.getElementById('conversionResult').textContent = 
+                    'Por favor, ingrese un valor válido en metros.';
+                return;
+            }
+            
+            // Realizar las conversiones
+            const centimeters = meters * 100;
+            const kilometers = meters / 1000;
+            
+            // Formatear los números para mejor legibilidad
+            const formattedCentimeters = centimeters.toLocaleString();
+            const formattedKilometers = kilometers.toLocaleString(undefined, {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 3
+            });
+            
+            // Mostrar el resultado
+            document.getElementById('conversionResult').textContent = 
+                `${meters} metros equivalen a ${formattedCentimeters} centímetros y ${formattedKilometers} kilómetros.`;
+        });
+        
+        // Problema 5: Comparación de dos valores
+        document.getElementById('compareBtn').addEventListener('click', function() {
+            // Obtener los valores de los campos de entrada
+            const num1 = parseFloat(document.getElementById('compareNum1').value);
+            const num2 = parseFloat(document.getElementById('compareNum2').value);
+            
+            // Verificar si se ingresaron números válidos
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById('comparisonResult').textContent = 
+                    'Por favor, ingrese dos números válidos.';
+                return;
+            }
+            
+            // Determinar cuál es mayor y cuál es menor
+            let mayor, menor;
+            if (num1 > num2) {
+                mayor = num1;
+                menor = num2;
+            } else if (num2 > num1) {
+                mayor = num2;
+                menor = num1;
+            } else {
+                // Si son iguales
+                document.getElementById('comparisonResult').textContent = 
+                    `Ambos números son iguales: ${num1}`;
+                return;
+            }
+
+            // Calcular la diferencia
+            const diferencia = mayor - menor;
+            
+            // Mostrar el resultado
+            document.getElementById('comparisonResult').textContent = 
+                `El número mayor es ${mayor}, el menor es ${menor}, y su diferencia es ${diferencia}.`;
+        });
+    </script>
+</body>
+</html>
